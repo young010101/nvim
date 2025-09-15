@@ -30,6 +30,16 @@ require("lazy").setup({
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "habamax" } },
-  -- automatically check for plugin updates
-  checker = { enabled = true },
+  -- Configure plugin update checking
+  checker = { 
+    enabled = true,
+    notify = false,        -- Don't interrupt workflow with popups
+    frequency = 3600,      -- Check every hour (less intrusive)
+    concurrency = 50,      -- Faster checking
+  },
+  -- Better UI configuration
+  ui = {
+    backdrop = 60,         -- Darken background when Lazy UI is open
+    border = "rounded",    -- Rounded borders look nicer
+  },
 })
