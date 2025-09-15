@@ -1,8 +1,13 @@
 return {{
-    "folke/tokyonight.nvim",
+    "navarasu/onedark.nvim",
     lazy = false,
     priority = 1000,
-    opts = {}
+    config = function()
+        require('onedark').setup({
+            style = 'dark'
+        })
+        require('onedark').load()
+    end,
 }, {
     "lukas-reineke/indent-blankline.nvim",
     main = "ibl",
